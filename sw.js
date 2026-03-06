@@ -1,7 +1,7 @@
 const CACHE_NAME = 'math-tug-v1';
 const ASSETS = [
   '/',
-  'dex.html',
+  'index.html',
   'style.css',
   'main.js',
   'photo_2026-03-06_11-03-29.jpg'

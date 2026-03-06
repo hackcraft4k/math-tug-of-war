@@ -1,7 +1,7 @@
 {
   "name": "Math Tug of War",
   "short_name": "MathTug",
-  "start_url": "dex.html",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#764ba2",
   "theme_color": "#764ba2",

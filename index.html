@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math Tug of War</title>
+    <!-- Font Awesome for icons -->
+     <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Math Tug">
+    <link rel="apple-touch-icon" href="/photo_2026-03-06_11-03-29.jpg">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <link rel="stylesheet" href="style.css">
+    
+  </head>
+  <body>
+    <div class="game-container">
+      <!-- Main Menu -->
+      <div id="mainMenu" class="menu-screen">
+        <h1>🎮 Math Tug of War 🎮 </h1>
+        <div class="menu-buttons">
+          <button class="menu-btn" onclick="startGame('ai')">
+            <i class="fas fa-robot"></i> vs AI
+          </button>
+          <button class="menu-btn" onclick="startGame('2player')">
+            <i class="fas fa-users"></i> 2 Players
+          </button>
+          <button class="menu-btn" onclick="showInstructions()">
+            <i class="fas fa-info-circle"></i> Instructions
+          </button>
+        </div>
+        <div class="bach-quote">
+       In this game, players solve mathematics quations to gain pulling power to drag the opposing team. High Stakes.
+       <br>Group 11 generated game!!
+        </div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="gameScreen" class="game-screen">
+        <div class="game-header">
+          <button class="control-btn" onclick="returnToMenu()">
+            <i class="fas fa-home"></i> Menu
+          </button>
+          <div class="timer" id="timer">02:00</div>
+          <div class="scores">
+            <div class="player-score" id="player1Score">You: 0</div>
+            <div class="ai-score" id="player2Score">AI: 0</div>
+          </div>
+        </div>
+
+        <!-- Settings Panel (shown only for AI mode) -->
+        <div id="settingsPanel" class="settings-panel">
+          <div style="text-align: center; margin-bottom: 10px">
+            🎯 Difficulty Level
+          </div>
+          <div class="difficulty-selector">
+            <button
+              class="difficulty-btn easy active"
+              onclick="setDifficulty('easy')"
+            >
+              Easy 🌱
+            </button>
+            <button
+              class="difficulty-btn medium"
+              onclick="setDifficulty('medium')"
+            >
+              Medium ⚡
+            </button>
+            <button class="difficulty-btn hard" onclick="setDifficulty('hard')">
+              Hard 💀
+            </button>
+          </div>
+          <div id="difficultyInfo" class="difficulty-info">
+            Easy: AI thinks 2s, 30% accuracy
+          </div>
+        </div>
+
+        <!-- Turn/AI Indicator -->
+        <div id="turnIndicator" class="turn-indicator">✨ Your Turn ✨</div>
+        <div id="aiThinking" class="ai-thinking">🤖 AI is thinking... 🤖</div>
+
+        <!-- Tug of War Visualization -->
+        <div class="tug-area">
+          <div class="teams">
+            <div class="team" id="team1"><i class="fas fa-user"></i> You</div>
+            <div class="team" id="team2"><i class="fas fa-robot"></i> AI</div>
+          </div>
+          <div class="rope-container">
+            <div class="rope-markers">
+              <span>◀ YOU</span>
+              <span>⚡</span>
+              <span>AI ▶</span>
+            </div>
+            <div class="tug-position" id="tugPosition"></div>
+          </div>
+        </div>
+
+        <!-- Question Area -->
+        <div class="question-area">
+          <div class="question-text" id="questionText">5 + 3 = ?</div>
+          <div class="options" id="options">
+            <button class="option-btn" onclick="checkAnswer(0)">8</button>
+            <button class="option-btn" onclick="checkAnswer(1)">7</button>
+            <button class="option-btn" onclick="checkAnswer(2)">9</button>
+            <button class="option-btn" onclick="checkAnswer(3)">6</button>
+          </div>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+          <button class="control-btn" onclick="resetGame()">
+            <i class="fas fa-redo"></i> Reset
+          </button>
+          <button class="control-btn" onclick="toggleMusic()">
+            <i class="fas fa-music" id="musicIcon"></i>
+            <span id="musicText">Music: On</span>
+          </button>
+          <button class="control-btn" onclick="toggleSound()">
+            <i class="fas fa-volume-up" id="soundIcon"></i>
+            <span id="soundText">Sound On</span>
+          </button>
+        </div>
+
+
+      <!-- Winner Popup -->
+      <div id="winnerPopup" class="winner-popup">
+        <h2 id="winnerText">You Win! 🎉</h2>
+        <button onclick="returnToMenu()">Play Again 🔄</button>
+      </div>
+    </div>
+    <script src="/main.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+          .then(() => console.log('Service Worker Registered'));
+      }
+    </script>
+  </body>
+</html>
